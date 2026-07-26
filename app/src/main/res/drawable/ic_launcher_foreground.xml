@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Magnifying Glass Ring -->
+    <path
+        android:pathData="M 50 24 A 20 20 0 1 0 50 64 A 20 20 0 1 0 50 24 Z M 50 29 A 15 15 0 1 1 50 59 A 15 15 0 1 1 50 29 Z"
+        android:fillColor="#D0BCFF" />
+
+    <!-- Magnifying Glass Handle -->
+    <path
+        android:pathData="M 64.1 60.1 L 86 82 C 87.5 83.5 87.5 86 86 87.5 C 84.5 89 82 89 80.5 87.5 L 58.6 65.6 Z"
+        android:fillColor="#CCC2DC" />
+
+    <!-- Mystery Question Mark inside Lens -->
+    <path
+        android:pathData="M 45 36 C 45 32, 55 32, 55 36 C 55 39, 50 41, 50 44 L 50 46"
+        android:strokeWidth="3.5"
+        android:strokeColor="#EFB8C8"
+        android:strokeLineCap="round" />
+        
+    <!-- Question Mark Dot -->
+    <path
+        android:pathData="M 50 51.5 A 1.8 1.8 0 1 1 50 51.4 Z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#EFB8C8"
+        android:strokeLineCap="round" />
+</vector>
