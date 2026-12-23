@@ -779,7 +779,7 @@ fun PassAndPlayScreen(viewModel: GameViewModel, lang: String) {
     val hintsEnabled by viewModel.hintsEnabled.collectAsState()
 
     val totalPlayers = assignedRoles.size
-    if (currentPassPlayerIndex >= totalPlayers) return
+    if (totalPlayers == 0 || currentPassPlayerIndex >= totalPlayers) return
 
     val currentPlayer = assignedRoles[currentPassPlayerIndex]
 
@@ -1014,7 +1014,6 @@ fun TimerScreen(viewModel: GameViewModel, lang: String) {
     val timerSeconds by viewModel.timerSeconds.collectAsState()
     val isTimerRunning by viewModel.isTimerRunning.collectAsState()
 
-    var showImposterGuessDialog by remember { mutableStateOf(false) }
     var showVotingScreen by remember { mutableStateOf(false) }
 
     // Format remaining seconds into MM:SS
@@ -1165,32 +1164,17 @@ fun TimerScreen(viewModel: GameViewModel, lang: String) {
                 }
             }
 
-            // Bottom CTA Buttons
+            // Bottom CTA Button
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 LiquidGlassButton(
-                    onClick = { showImposterGuessDialog = true },
-                    containerColor = NeonRed,
-                    contentColor = Color.White,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("imposter_guess_button")
-                ) {
-                    Text(
-                        text = BilingualStrings.getString("imposter_guess_btn", lang),
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                OutlinedLiquidGlassButton(
                     onClick = {
                         viewModel.stopTimer()
                         showVotingScreen = true
                     },
-                    borderColor = Color.White.copy(alpha = 0.25f),
+                    containerColor = NeonRed,
                     contentColor = Color.White,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1201,93 +1185,6 @@ fun TimerScreen(viewModel: GameViewModel, lang: String) {
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
-                }
-            }
-        }
-    }
-
-    // Imposter Guess Dialogue Box
-    if (showImposterGuessDialog) {
-        var guessInput by remember { mutableStateOf("") }
-        Dialog(onDismissRequest = { showImposterGuessDialog = false }) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = SlateMedium),
-                shape = RoundedCornerShape(24.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = BilingualStrings.getString("imposter_guess_dialog_title", lang),
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = BilingualStrings.getString("imposter_guess_dialog_desc", lang),
-                        fontSize = 14.sp,
-                        color = MutedText,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Spacer(modifier = Modifier.height(20.dp))
-
-                    OutlinedTextField(
-                        value = guessInput,
-                        onValueChange = { guessInput = it },
-                        placeholder = { Text(BilingualStrings.getString("guess_word_placeholder", lang)) },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
-                            focusedBorderColor = NeonRed,
-                            unfocusedBorderColor = Color.White.copy(alpha = 0.2f),
-                            focusedLabelColor = NeonRed,
-                            unfocusedLabelColor = MutedText
-                        ),
-                        singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("imposter_guess_input")
-                    )
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { showImposterGuessDialog = false },
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
-                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.3f)),
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(text = BilingualStrings.getString("cancel", lang))
-                        }
-
-                        Button(
-                            onClick = {
-                                if (guessInput.isNotBlank()) {
-                                    showImposterGuessDialog = false
-                                    viewModel.submitImposterGuess(guessInput)
-                                }
-                            },
-                            colors = ButtonDefaults.buttonColors(containerColor = NeonRed),
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("submit_guess_button")
-                        ) {
-                            Text(text = BilingualStrings.getString("submit_guess", lang), color = Color.White)
-                        }
-                    }
                 }
             }
         }

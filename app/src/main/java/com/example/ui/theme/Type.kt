@@ -9,17 +9,11 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 val PlaypenSansArabicFontFamily = FontFamily(
-    Font(R.font.playpen_sans_arabic, FontWeight.Normal),
-    Font(R.font.playpen_sans_arabic, FontWeight.Medium),
-    Font(R.font.playpen_sans_arabic, FontWeight.SemiBold),
-    Font(R.font.playpen_sans_arabic, FontWeight.Bold)
+    Font(R.font.playpen_sans_arabic, FontWeight.Medium)
 )
 
 val SpecialGothicFontFamily = FontFamily(
-    Font(R.font.special_gothic_condensed_one, FontWeight.Normal),
-    Font(R.font.special_gothic_condensed_one, FontWeight.Medium),
-    Font(R.font.special_gothic_condensed_one, FontWeight.SemiBold),
-    Font(R.font.special_gothic_condensed_one, FontWeight.Bold)
+    Font(R.font.special_gothic_condensed_one, FontWeight.Normal)
 )
 
 val ArabicTypography = Typography(

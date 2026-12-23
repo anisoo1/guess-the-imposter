@@ -54,7 +54,7 @@ object BilingualStrings {
         "rule_2_title" to Triple("2. Discussion Phase", "٢. مرحلة النقاش", "2. Phase de Discussion"),
         "rule_2_desc" to Triple("Ask vague questions to find the Imposter. (e.g., 'Do you eat this?'). The Imposter tries to blend in.", "اطرحوا أسئلة غامضة للعثور على المحتال. (مثال: 'هل تأكل هذا؟'). يحاول المحتال الاندماج.", "Posez des questions vagues pour démasquer l'Imposteur (ex: 'Est-ce qu'on mange ça ?'). L'Imposteur essaie de se fondre dans le décor."),
         "rule_3_title" to Triple("3. Winning the Game", "٣. الفوز باللعبة", "3. Comment Gagner"),
-        "rule_3_desc" to Triple("Civilians win by voting out the Imposter. The Imposter wins by either guessing the Secret Word at any time, or surviving the vote.", "يفوز المواطنون بالتصويت ضد المحتال. يفوز المحتال إما بتخمين الكلمة السرية في أي وقت، أو النجاة من التصويت.", "Les Citoyens gagnent en éliminant l'Imposteur. L'Imposteur gagne s'il devine le mot secret ou survit au vote."),
+        "rule_3_desc" to Triple("Civilians win by voting out the Imposter. The Imposter wins by surviving the vote.", "يفوز المواطنون بالتصويت ضد المحتال. يفوز المحتال بالنجاة من التصويت.", "Les Citoyens gagnent en éliminant l'Imposteur. L'Imposteur gagne s'il survit au vote."),
         "close" to Triple("Close", "إغلاق", "Fermer"),
         "manager_title" to Triple("Category Manager", "إدارة الفئات", "Gestionnaire de Catégories"),
         "create_cat_title" to Triple("Create Brand New Category", "إنشاء فئة جديدة", "Créer une Nouvelle Catégorie"),

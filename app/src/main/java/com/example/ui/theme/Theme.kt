@@ -51,18 +51,12 @@ fun MyApplicationTheme(
   language: String = "en",
   content: @Composable () -> Unit,
 ) {
-  val colorScheme = if (darkTheme) DarkColorScheme else DarkColorScheme
+  val colorScheme = DarkColorScheme
   val typography = if (language == "ar") ArabicTypography else LatinTypography
 
-  MaterialTheme(colorScheme = colorScheme, typography = typography) {
-    val currentFontFamily = if (language == "ar") PlaypenSansArabicFontFamily else SpecialGothicFontFamily
-    CompositionLocalProvider(
-      LocalTextStyle provides TextStyle(
-        fontFamily = currentFontFamily,
-        fontWeight = if (language == "ar") FontWeight.Medium else FontWeight.Normal
-      )
-    ) {
-      content()
-    }
-  }
+  MaterialTheme(
+    colorScheme = colorScheme,
+    typography = typography,
+    content = content
+  )
 }
